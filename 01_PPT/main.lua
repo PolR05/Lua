@@ -4,6 +4,10 @@ print("Hola");
 local variable = "hola"
 variable = "hola"
 
+local imagenPapel
+local imagenPiedra
+local imagenTijeras
+
 local Opcion = {
     PIEDRA = 1,
     PAPEL = 2,
@@ -20,6 +24,10 @@ local Estados = {
 local opcionJugador = nil
 local opcionMaquina = nil
 local estado = Estados.ELIGIENDO
+
+function love.draw()
+
+end
 
 function randomOption()
     return love.math.random(1, 3)
@@ -47,7 +55,10 @@ end
 function love.draw()
 
     if estado == Estados.ELIGIENDO then
-        love.graphics.print("Eligiendo", 400, 300)
+        --love.graphics.print("Eligiendo", 400, 300)--
+        love.graphics.draw(imagenPapel, 50, 50, 50, 0.3, 0.3)
+        love.graphics.draw(imagenPiedra, 200, 80, 100, 0.3, 0.3)
+        love.graphics.draw(imagenTijeras, 350, 120, 150, 0.3, 0.3)
     elseif estado == Estados.DRAW then
         love.graphics.print("Draw", 400, 300)
     elseif estado == Estados.WIN then
@@ -64,7 +75,16 @@ function love.draw()
     if opcionMaquina ~= nil then
         love.graphics.print("opcion maquina:" .. opcionMaquina, 0, 100)
     end
+
+
 end
+
+function love.load()
+    imagenPapel = love.graphics.newImage("Papel.png")
+    imagenPiedra = love.graphics.newImage("Piedra.png")
+    imagenTijeras = love.graphics.newImage("Tijeras.png")
+end
+
 
 function playerOption(jugador)
     opcionJugador = jugador
