@@ -56,9 +56,9 @@ function love.draw()
 
     if estado == Estados.ELIGIENDO then
         --love.graphics.print("Eligiendo", 400, 300)--
-        love.graphics.draw(imagenPapel, 50, 50, 50, 0.3, 0.3)
-        love.graphics.draw(imagenPiedra, 200, 80, 100, 0.3, 0.3)
-        love.graphics.draw(imagenTijeras, 350, 120, 150, 0.3, 0.3)
+        love.graphics.draw(imagenPapel, 70, 210, 50, 0.3, 0.3)
+        love.graphics.draw(imagenPiedra, 240, 180, 200, 0.3, 0.3)
+        love.graphics.draw(imagenTijeras, 430, 280, 150, 0.3, 0.3)
     elseif estado == Estados.DRAW then
         love.graphics.print("Draw", 400, 300)
     elseif estado == Estados.WIN then
